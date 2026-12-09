@@ -43,6 +43,11 @@ function ensure_homebrew() {
     fi
 }
 
+# Returns 0 if the nvim on the PATH is new enough for the Neovim config.
+function has_neovim() {
+    nvim --clean --headless -c 'if has("nvim-0.13") | qa | else | cq | endif' >/dev/null 2>&1
+}
+
 # Installs the latest Neovim release into ~/.local, for systems that cannot run snap such as containers.
 function install_neovim_release() {
     local arch url
@@ -50,7 +55,7 @@ function install_neovim_release() {
         x86_64) arch=x86_64 ;;
         aarch64|arm64) arch=arm64 ;;
         *)
-            echo "No Neovim release for $(uname -m). Install Neovim 0.12 or newer manually."
+            echo "No Neovim release for $(uname -m). Install Neovim 0.13 or newer manually."
             return
             ;;
     esac
@@ -62,6 +67,19 @@ function install_neovim_release() {
         return 1
     fi
     run ln -sf "$HOME/.local/opt/nvim/bin/nvim" "$HOME/.local/bin/nvim"
+}
+
+# Installs the Neovim version pinned in config/bob/nvim-version on macOS.
+# It needs the linked bob config, so it runs after linking.
+function sync_neovim() {
+    [[ "$OS" == "Darwin" ]] || return 0
+    local config="$HOME/.config/bob/config.toml"
+    if [[ ! -e "$config" ]]; then
+        echo "Skipping Neovim since the bob config is not linked. Run dots link, then dots bootstrap."
+        return
+    fi
+    echo "Installing Neovim $(<"$DOTFILES/config/bob/nvim-version") with bob..."
+    run env BOB_CONFIG="$config" bob sync
 }
 
 # Setup terminfo for tmux usage with italics support.
@@ -104,10 +122,11 @@ function bootstrap_ubuntu() {
         fi
     done
 
-    # The Neovim config needs 0.12, which is newer than apt provides.
-    if ! nvim --clean --headless -c 'if has("nvim-0.12") | qa | else | cq | endif' >/dev/null 2>&1; then
+    # The Neovim config needs 0.13, which is newer than apt provides.
+    # Fall back to the release tarball if snap is missing or its build is still too old.
+    if ! has_neovim; then
         echo "Installing Neovim..."
-        if ! { command -v snap >/dev/null && run sudo snap install nvim --classic; }; then
+        if ! { command -v snap >/dev/null && run sudo snap install nvim --classic && has_neovim; }; then
             install_neovim_release
         fi
     fi
@@ -218,12 +237,14 @@ case "$command" in
   all)
     bootstrap
     link
+    sync_neovim
     ;;
   link)
     link
     ;;
   bootstrap)
     bootstrap
+    sync_neovim
     ;;
   unlink)
     unlink

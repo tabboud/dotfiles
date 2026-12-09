@@ -14,6 +14,12 @@ prepend_path $HOME/.bin
 prepend_path $HOME/.gvm/go/bin
 
 export PATH=$HOME/.bin:/usr/local/bin:/usr/local/sbin:$PATH
+
+# Neovim from bob on macOS. Add it last so it comes before any Neovim from Homebrew.
+if [[ "$OSTYPE" == darwin* ]]; then
+  export BOB_CONFIG="$XDG_CONFIG_HOME/bob/config.toml"
+  prepend_path "$XDG_DATA_HOME/bob/nvim-bin"
+fi
 export PAGER='less -R'
 export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 mkdir -p "${HISTFILE:h}"

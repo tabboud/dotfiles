@@ -4,6 +4,8 @@
 -- Disable built-in plugins we don't use
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+-- neo-tree handles directories, so skip the dir.lua browser that replaced netrw in 0.13
+vim.g.loaded_nvim_dir_plugin = 1
 vim.g.loaded_matchparen = 1
 vim.g.loaded_tutor_mode_plugin = 1
 

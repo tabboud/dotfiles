@@ -12,6 +12,7 @@ OS="$(uname)"
 
 # Linked only on macOS.
 declare -a DARWIN_ONLY=(
+    config/bob
     config/ghostty
     home/.hammerspoon
 )

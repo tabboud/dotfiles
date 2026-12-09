@@ -1,10 +1,10 @@
 local dotfiles_group = vim.api.nvim_create_augroup("dotfiles", { clear = true })
 
--- Briefly highlight the copied text
-vim.api.nvim_create_autocmd('TextYankPost', {
+-- Briefly highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = dotfiles_group,
   callback = function()
-    vim.hl.on_yank({
+    vim.hl.hl_op({
       higroup = 'IncSearch',
       timeout = 40,
     })

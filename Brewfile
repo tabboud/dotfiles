@@ -12,6 +12,7 @@ cask "zulu"         # Java install
 
 # Packages
 brew "bat"          # better cat
+brew "bob"          # Neovim version manager, since the neovim formula lags behind releases
 brew "difftastic"   # structural diffs for the git dl, ds, and dft aliases
 brew "dive"         # Analyze docker image layers
 brew "fd"           # find alternative
@@ -22,7 +23,6 @@ brew "gum"          # shell script utility
 brew "htop"
 brew "jq"
 brew "lazygit"
-brew "neovim"
 brew "nnn"
 brew "python"
 brew "ripgrep"      # grep alternative

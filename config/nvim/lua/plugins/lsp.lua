@@ -68,12 +68,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/documentHighlight") then
       vim.api.nvim_create_autocmd("CursorHold", {
         group = group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = function() vim.lsp.buf.document_highlight() end,
       })
       vim.api.nvim_create_autocmd("CursorMoved", {
         group = group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = function() vim.lsp.buf.clear_references() end,
       })
     end
@@ -83,7 +83,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client:supports_method("textDocument/formatting") then
       vim.api.nvim_create_autocmd("BufWritePre", {
         group = group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = function()
           if vim.bo[bufnr].filetype == "go" then
             organize_imports(client, bufnr)

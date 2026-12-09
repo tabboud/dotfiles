@@ -1,0 +1,5 @@
+# bob manages Neovim on macOS. BOB_CONFIG points here since bob otherwise reads ~/Library/Application Support.
+# The shell config puts the proxy in nvim-bin on the PATH, so bob should not edit shell files.
+add_neovim_binary_to_path = false
+# bob use writes the active version here, so version changes show up as diffs in this repo.
+version_sync_file_location = "$HOME/.config/bob/nvim-version"

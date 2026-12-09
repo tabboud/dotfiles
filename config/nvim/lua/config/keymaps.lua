@@ -3,7 +3,6 @@ local map = vim.keymap.set
 -- Setup leader mappings - normal (n) / visual (x) mode map a space to a noop
 vim.g.mapleader = " "
 map({ 'n', 'x' }, " ", "", { desc = "Set leader key" })
-map("n", "Q", "", { desc = "Disable Ex mode" })
 map("n", "n", "nzzzv", { desc = "Center screen on search (next)" })
 map("n", "N", "Nzzzv", { desc = "Center screen on search (prev)" })
 map("n", "j", "gj", { desc = "Move down" })
@@ -51,4 +50,12 @@ end
 map("n", "<C-h>", function() winmove('h') end, { desc = "Move to or create window (left)", silent = true })
 map("n", "<C-j>", function() winmove('j') end, { desc = "Move to or create window (down)", silent = true })
 map("n", "<C-k>", function() winmove('k') end, { desc = "Move to or create window (up)", silent = true })
-map("n", "<C-l>", function() winmove('l') end, { desc = "Move to or create window (right)", silent = true })
+-- <C-l> also clears multicursors, so keep that working while cursors are placed.
+local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<C-l>", function()
+  if #vim.api.nvim_buf_get_extmarks(0, mcursor_ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+    return
+  end
+  winmove('l')
+end, { desc = "Clear multicursors, or move to or create window (right)", silent = true })
