@@ -18,11 +18,6 @@ vim.api.nvim_create_autocmd('PackChanged', {
       if not ev.data.active then vim.cmd.packadd('nvim-treesitter') end
       vim.cmd('TSUpdate')
     end
-
-    if name == 'blink.cmp' and (kind == 'install' or kind == 'update') then
-      if not ev.data.active then vim.cmd.packadd('blink.cmp') end
-      vim.cmd('BlinkCmp build')
-    end
   end
 })
 
@@ -38,7 +33,8 @@ vim.pack.add({
   'https://github.com/SmiteshP/nvim-navic',
 
   -- Completion
-  { src = 'https://github.com/saghen/blink.cmp', version = 'v1' },
+  -- Track release tags so blink.cmp downloads its prebuilt fuzzy matcher instead of building it with cargo
+  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range('1.*') },
 
   -- Snippets
   { src = 'https://github.com/L3MON4D3/LuaSnip', version = vim.version.range('v2.*') },
