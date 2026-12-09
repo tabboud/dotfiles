@@ -18,7 +18,8 @@ export PATH=$HOME/.bin:/usr/local/bin:/usr/local/sbin:$PATH
 # Neovim from bob on macOS. Add it last so it comes before any Neovim from Homebrew.
 if [[ "$OSTYPE" == darwin* ]]; then
   export BOB_CONFIG="$XDG_CONFIG_HOME/bob/config.toml"
-  prepend_path "$XDG_DATA_HOME/bob/nvim-bin"
+  # bob keeps its downloads and nvim proxy under Application Support on macOS.
+  prepend_path "$HOME/Library/Application Support/bob/nvim-bin"
 fi
 export PAGER='less -R'
 export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
