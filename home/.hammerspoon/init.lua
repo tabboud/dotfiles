@@ -47,8 +47,14 @@ applications.bind(config.modKeys, config.apps)
 -- Toggle chooser to enable/disable application keymaps
 hotkey.bind(config.modKeys, "v", function() applications.showToggleChooser() end)
 
--- Load ControlEscape which maps capslock to ESC when tapped and ctrl when held
-hs.loadSpoon('ControlEscape'):start()
+-- Load ControlEscape which maps capslock to ESC when tapped and ctrl when held.
+-- Vendored from https://github.com/jasonrudolph/ControlEscape.spoon (cc57499)
+local controlEscape = hs.loadSpoon('ControlEscape')
+if controlEscape then
+  controlEscape:start()
+else
+  log.w("ControlEscape spoon not installed; skipping")
+end
 
 -- reload config with "config.modKeys + shift"
 local reloadModKeys = {}

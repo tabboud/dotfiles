@@ -11,5 +11,5 @@ config/gh/*
 
 # hammerspoon - ignore spoons and overrides
 home/.hammerspoon/Spoons/*
-!home/.hammerspoon/Spoons/SpoonInstall.spoon/
+!home/.hammerspoon/Spoons/ControlEscape.spoon/
 home/.hammerspoon/overrides.lua
